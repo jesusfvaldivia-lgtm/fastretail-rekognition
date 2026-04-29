@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado - FastRetail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Imagen analizada correctamente</h1>
+            <p class="success-text">Resultado guardado correctamente en SQLite.</p>
+        </div>
+
+        <div class="result-grid">
+            <div class="card">
+                <h2>Imagen</h2>
+                <img src="{{ ruta_web }}" alt="Imagen analizada" class="preview-image">
+            </div>
+
+            <div class="card">
+                <h2>Resumen</h2>
+                <div class="info-block"><strong>ID en SQLite:</strong> {{ id_registro }}</div>
+                <div class="info-block"><strong>Nombre del archivo:</strong> {{ nombre_archivo }}</div>
+                <div class="info-block"><strong>Bucket S3:</strong> {{ bucket_s3 }}</div>
+                <div class="info-block"><strong>Ruta en S3:</strong> {{ s3_key }}</div>
+                <div class="info-block">
+                    <strong>Categoría asignada:</strong>
+                    <span class="badge">{{ categoria }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Etiquetas detectadas por Amazon Rekognition</h2>
+            <ul class="tag-list">
+                {% for etiqueta in etiquetas %}
+                    <li class="tag-item">
+                        <span>{{ etiqueta["Name"] }}</span>
+                        <strong>{{ "%.2f"|format(etiqueta["Confidence"]) }}%</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="actions">
+            <a href="/" class="btn">Volver al inicio</a>
+            <a href="/historial" class="btn btn-secondary">Ver historial</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial - FastRetail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Historial de imágenes clasificadas</h1>
+            <p class="subtitle">Consulta de resultados almacenados en SQLite</p>
+
+            <div class="actions left">
+                <a href="/" class="btn">Volver al inicio</a>
+            </div>
+        </div>
+
+        <div class="card">
+            {% if registros|length == 0 %}
+                <p>No hay imágenes clasificadas todavía.</p>
+            {% else %}
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Imagen</th>
+                                <th>Categoría</th>
+                                <th>Confianza máx.</th>
+                                <th>Etiquetas detectadas</th>
+                                <th>Ruta S3</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for registro in registros %}
+                            <tr>
+                                <td>{{ registro.id }}</td>
+                                <td>{{ registro.nombre_imagen }}</td>
+                                <td><span class="badge">{{ registro.categoria_asignada }}</span></td>
+                                <td>{{ registro.confianza_maxima }}%</td>
+                                <td>{{ registro.etiquetas_detectadas }}</td>
+                                <td>{{ registro.ruta_s3 }}</td>
+                                <td>{{ registro.fecha_procesado }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

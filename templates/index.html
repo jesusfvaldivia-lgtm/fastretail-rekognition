@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastRetail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card hero">
+            <h1>FastRetail</h1>
+            <p class="subtitle">
+                Clasificación automática de productos con Amazon Rekognition
+            </p>
+            <p class="description">
+                Sube una imagen de un producto para almacenarla en S3, analizarla con
+                Amazon Rekognition y guardar el resultado en SQLite.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Subir imagen</h2>
+
+            <form method="POST" action="/upload" enctype="multipart/form-data" class="upload-form">
+                <label for="imagen" class="label">Selecciona una imagen de producto</label>
+                <input type="file" id="imagen" name="imagen" accept="image/*" required class="file-input">
+
+                <button type="submit" class="btn">Analizar imagen</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Funciones del sistema</h2>
+            <ul class="feature-list">
+                <li>Subida de imágenes a Amazon S3</li>
+                <li>Detección de etiquetas con Amazon Rekognition</li>
+                <li>Asignación automática de categoría</li>
+                <li>Almacenamiento de resultados en SQLite</li>
+                <li>Consulta del historial de clasificaciones</li>
+            </ul>
+
+            <a href="/historial" class="btn btn-secondary">Ver historial de clasificaciones</a>
+        </div>
+    </div>
+</body>
+</html>
